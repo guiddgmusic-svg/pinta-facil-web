@@ -1,0 +1,26 @@
+{
+  "name": "Pinta Fácil",
+  "short_name": "Pinta Fácil",
+  "description": "Pinta Fácil — aplicativo infantil de pintura da PDF Goods. Livrinhos de colorir com historinha, tinta em camadas, carimbos e modo dentro do desenho.",
+  "lang": "pt-BR",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9f6ff",
+  "theme_color": "#e9f6ff",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
