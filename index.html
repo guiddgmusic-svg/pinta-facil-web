@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pinta Fácil v16: folha em tela cheia com barra flutuante e painéis por ferramenta, tinta em camadas (aquarela), carimbos, cores especiais com mistura, modo "Dentro do desenho", estante com os 8 livrinhos (3 páginas de amostra cada), etiqueta "Este livro é de:", compartilhar assinado com marca, área dos pais e animação de virar página. Lojinha abre no navegador, fora do app. --><html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Pinta Fácil v16.1 (barra à direita em paisagem, alta definição, página em branco): folha em tela cheia com barra flutuante e painéis por ferramenta, tinta em camadas (aquarela), carimbos, cores especiais com mistura, modo "Dentro do desenho", estante com os 8 livrinhos (3 páginas de amostra cada), etiqueta "Este livro é de:", compartilhar assinado com marca, área dos pais e animação de virar página. Lojinha abre no navegador, fora do app. --><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Pinta Fácil</title>
 <meta name="description" content="Pinta Fácil — aplicativo infantil de pintura da PDF Goods. Livrinhos de colorir com historinha, tinta em camadas, carimbos e modo dentro do desenho.">
@@ -195,6 +195,29 @@ body.painting #nina,body.painting #player{transform:translateY(30px);opacity:0;p
 #modal img{max-width:100%;max-height:68%;background:#fff;border-radius:8px}
 #modal .modal-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 #modal a.big{text-decoration:none}
+
+/* ---------- paisagem: barra vertical à direita ---------- */
+@media (orientation:landscape){
+ #dockwrap{left:auto;right:calc(10px + env(safe-area-inset-right,0px));bottom:auto;top:50%;transform:translateY(-50%);flex-direction:row;align-items:center;width:auto;max-height:calc(100dvh - 84px)}
+ body.painting #dockwrap{transform:translate(170%,-50%)}
+ #dock{flex-direction:column;gap:1px;padding:8px 7px;border-radius:26px;max-height:calc(100dvh - 84px)}
+ .dock-btn{flex:none;width:74px;padding:4px 2px 3px;border-radius:17px}
+ .dock-btn svg{width:27px;height:27px}
+ .dock-btn small{font-size:.64rem}
+ .dock-btn .cdot{top:3px;right:8px}
+ #pin{top:-14px;right:auto;left:-8px;width:34px;height:34px}
+ #panel{width:min(430px,calc(100vw - 150px));max-height:calc(100dvh - 90px);overflow-y:auto;animation:panelInR .22s ease}
+ @keyframes panelInR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+ .side-actions{top:112px;right:auto;left:10px}
+ #next{right:104px}
+ #inviteBtn{left:calc(50% - 52px);bottom:26px}
+ body[data-screen="editor"] #nina{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ body[data-screen="editor"] #player{bottom:calc(10px + env(safe-area-inset-bottom,0px));right:auto;left:76px}
+ #toast{bottom:26px}
+ .book.blank .cover{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:linear-gradient(180deg,#ffffff,#fdf6ff)}
+}
+.book.blank .cover{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:linear-gradient(180deg,#ffffff,#fdf6ff)}
+.book.blank .cover svg{width:54px;height:54px;color:#c9b8ec}
 @media (max-width:700px){
  .home-top h1{font-size:1.7rem}
  .home-top .nina-face{width:48px;height:48px}
@@ -289,7 +312,10 @@ body.painting #nina,body.painting #player{transform:translateY(30px);opacity:0;p
 <input type="color" id="colorpick" value="#ff4d4d" aria-label="Escolher cor">
 <script>
 'use strict';
-const $=id=>document.getElementById(id),W=1000;
+const $=id=>document.getElementById(id);
+/* alta definição: canvas na resolução real do aparelho (teto 2x p/ performance) */
+const DPR=Math.min(2,window.devicePixelRatio||1),W=Math.round(1000*DPR),U=W/1000;
+const sz=k=>sizes[k]*U;
 const paint=$('paint'),lines=$('lines'),pc=paint.getContext('2d',{willReadFrequently:true}),lc=lines.getContext('2d',{willReadFrequently:true});
 const STORE_URL='https://pdfgoods.hotmart.host/serie-completa-capivara';
 const AMOSTRAS=[{"slug": "borboleta", "name": "A Capivara e a Borboleta", "cover": "amostras/borboleta-capa.jpg", "pages": ["amostras/borboleta-p1.jpg", "amostras/borboleta-p2.jpg", "amostras/borboleta-p3.jpg"]}, {"slug": "joaninha", "name": "A Capivara e a Joaninha", "cover": "amostras/joaninha-capa.jpg", "pages": ["amostras/joaninha-p1.jpg", "amostras/joaninha-p2.jpg", "amostras/joaninha-p3.jpg"]}, {"slug": "peixinho", "name": "A Capivara e o Peixinho Dourado", "cover": "amostras/peixinho-capa.jpg", "pages": ["amostras/peixinho-p1.jpg", "amostras/peixinho-p2.jpg", "amostras/peixinho-p3.jpg"]}, {"slug": "sapinho", "name": "A Capivara e o Sapinho", "cover": "amostras/sapinho-capa.jpg", "pages": ["amostras/sapinho-p1.jpg", "amostras/sapinho-p2.jpg", "amostras/sapinho-p3.jpg"]}, {"slug": "vagalumes", "name": "A Capivara e os Vagalumes", "cover": "amostras/vagalumes-capa.jpg", "pages": ["amostras/vagalumes-p1.jpg", "amostras/vagalumes-p2.jpg", "amostras/vagalumes-p3.jpg"]}, {"slug": "papai-noel", "name": "Papai Noel e a Noite de Natal", "cover": "amostras/papai-noel-capa.jpg", "pages": ["amostras/papai-noel-p1.jpg", "amostras/papai-noel-p2.jpg", "amostras/papai-noel-p3.jpg"]}, {"slug": "nascimento", "name": "O Nascimento de Jesus", "cover": "amostras/nascimento-capa.jpg", "pages": ["amostras/nascimento-p1.jpg", "amostras/nascimento-p2.jpg", "amostras/nascimento-p3.jpg"]}, {"slug": "rabugento", "name": "O Rabugento Verde", "cover": "amostras/rabugento-capa.jpg", "pages": ["amostras/rabugento-p1.jpg", "amostras/rabugento-p2.jpg", "amostras/rabugento-p3.jpg"]}];
@@ -352,8 +378,8 @@ const GRADIENTS=[
 function strokeRGB(dist){
  const m=paintMode;
  if(m.type==='solid')return hex(m.color);
- if(m.type==='rainbow')return hslRGB(dist/2.6,0.92,0.55);
- const t=Math.min(1,dist/550);
+ if(m.type==='rainbow')return hslRGB(dist/U/2.6,0.92,0.55);
+ const t=Math.min(1,dist/U/550);
  if(m.type==='gradient')return lerpRGB(hex(m.a),hex(m.b),t);
  if(m.type==='mix')return lerpRGB(hex(mixA),hex(mixB),t);
  return[255,77,77];
@@ -362,7 +388,7 @@ function fillRGB(x,y,w,h){
  const m=paintMode;
  if(m.type==='solid')return hex(m.color);
  const t=(x+y)/Math.max(1,w+h);
- if(m.type==='rainbow')return hslRGB((x+y)/3.2,0.92,0.55);
+ if(m.type==='rainbow')return hslRGB((x+y)/U/3.2,0.92,0.55);
  if(m.type==='gradient')return lerpRGB(hex(m.a),hex(m.b),t);
  if(m.type==='mix')return lerpRGB(hex(mixA),hex(mixB),t);
  return[255,77,77];
@@ -390,6 +416,13 @@ function sampleBook(def,saved){
 async function home(){
  try{books=await tx('readonly',s=>s.getAll())}catch(e){books=[]}
  const shelf=$('shelf');shelf.innerHTML='';
+ const blankBtn=document.createElement('button');blankBtn.className='book blank';
+ blankBtn.innerHTML='<span class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="badge">Novo</span></span><b>Página em branco</b><small>Crie à vontade</small>';
+ blankBtn.onclick=async()=>{
+  const b={id:'branco-'+Date.now(),name:'Página em branco',type:'blank',paints:{},page:0,updated:Date.now()};
+  await openBook(b);await saveBook(true);
+ };
+ shelf.append(blankBtn);
  for(const def of AMOSTRAS){
   const saved=books.find(b=>b.id==='amostra-'+def.slug);
   const b=sampleBook(def,saved);
@@ -469,14 +502,14 @@ $('inviteBtn').onclick=()=>openGate(openStore);
 /* ---------- abrir livro / páginas ---------- */
 function inviteCanvas(def){
  const c=document.createElement('canvas');c.width=W;c.height=Math.round(W*0.707);
- const x=c.getContext('2d');
- x.fillStyle='#fffaf0';x.fillRect(0,0,c.width,c.height);
- x.strokeStyle='#e8d9b8';x.lineWidth=10;x.strokeRect(14,14,c.width-28,c.height-28);
+ const x=c.getContext('2d');x.scale(U,U);
+ x.fillStyle='#fffaf0';x.fillRect(0,0,1000,707);
+ x.strokeStyle='#e8d9b8';x.lineWidth=10;x.strokeRect(14,14,972,679);
  return img(def.cover).then(im=>{
   const cw=400,ch=cw*im.height/im.width;
   x.save();x.shadowColor='rgba(120,95,55,.35)';x.shadowBlur=24;x.shadowOffsetY=10;
-  x.fillStyle='#fff';x.fillRect(70,(c.height-ch)/2,cw,ch);x.restore();
-  x.drawImage(im,70,(c.height-ch)/2,cw,ch);
+  x.fillStyle='#fff';x.fillRect(70,(707-ch)/2,cw,ch);x.restore();
+  x.drawImage(im,70,(707-ch)/2,cw,ch);
   x.fillStyle='#5b4a8a';x.textAlign='left';
   x.font='800 64px "Baloo 2",sans-serif';
   x.fillText('Gostou de pintar?',520,215);
@@ -494,6 +527,8 @@ async function openBook(b){
   const def=AMOSTRAS.find(d=>d.slug===b.slug);
   pages=def.pages.map(src=>({load:()=>img(src)}));
   pages.push({invite:true,load:()=>inviteCanvas(def)});
+ }else if(b.type==='blank'){
+  pages=[{load:async()=>{const c=document.createElement('canvas');c.width=W;c.height=Math.round(W*0.707);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return c}}];
  }else if(b.type==='image'){
   pages=[{load:()=>img(URL.createObjectURL(b.data))}];
  }else{
@@ -519,11 +554,13 @@ async function show(i,fresh){
  if(!p.src)p.src=await p.load();
  const h=Math.round(W*p.src.height/p.src.width);
  for(const c of[paint,lines]){c.width=W;c.height=h}
+ lc.imageSmoothingEnabled=true;lc.imageSmoothingQuality='high';
  lc.fillStyle='#fff';lc.fillRect(0,0,W,h);lc.drawImage(p.src,0,0,W,h);
  lineData=lc.getImageData(0,0,W,h).data;
  p.blocked=null;p.maskCache=null;
  pc.fillStyle='#fff';pc.fillRect(0,0,W,h);
- if(p.paint)pc.putImageData(p.paint,0,0);
+ if(p.paint&&p.paint.width===W&&p.paint.height===h)pc.putImageData(p.paint,0,0);
+ else if(p.paint){const tc2=document.createElement('canvas');tc2.width=p.paint.width;tc2.height=p.paint.height;tc2.getContext('2d').putImageData(p.paint,0,0);pc.imageSmoothingQuality='high';pc.drawImage(tc2,0,0,W,h)}
  else if(book.paints&&book.paints[cur])pc.drawImage(await createImageBitmap(book.paints[cur]),0,0,W,h);
  undoStack=[];redoStack=[];updateUndoBtns();
  z={s:1,x:0,y:0};applyZ();
@@ -535,14 +572,17 @@ async function show(i,fresh){
 }
 function fit(){
  const s=$('stage');
- const aw=s.clientWidth-20,ah=s.clientHeight-196;
+ const land=s.clientWidth>s.clientHeight;
+ /* em pé: reserva embaixo p/ barra; deitado: reserva à direita */
+ const aw=land?s.clientWidth-128:s.clientWidth-20;
+ const ah=land?s.clientHeight-20:s.clientHeight-196;
  const r=paint.width/Math.max(1,paint.height);
  let w=aw,h=w/r;
  if(h>ah){h=ah;w=h*r}
  const st=$('wrap').style;
  st.width=w+'px';st.height=h+'px';
- st.left=(s.clientWidth-w)/2+'px';
- st.top=(64+Math.max(0,(ah-h)/2))+'px';
+ st.left=((land?s.clientWidth-104:s.clientWidth)-w)/2+'px';
+ st.top=(land?Math.max(6,(s.clientHeight-h)/2):64+Math.max(0,(ah-h)/2))+'px';
 }
 addEventListener('resize',()=>{if(!$('editor').hidden){fit();applyZ()}});
 /* virar página com animação de folha */
@@ -599,7 +639,7 @@ function regionAt(x,y){
  if(blocked[s]){
   // toque em cima da linha: procura o pixel livre mais perto
   let found=-1;
-  outer:for(let r=1;r<=14;r++){
+  outer:for(let r=1;r<=Math.round(14*U);r++){
    for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
     const nx=x+dx,ny=y+dy;
     if(nx<0||ny<0||nx>=w||ny>=h)continue;
@@ -660,7 +700,7 @@ const tmpCanvas=document.createElement('canvas');
 const tc=tmpCanvas.getContext('2d');
 function pushUndo(){
  undoStack.push(pc.getImageData(0,0,paint.width,paint.height));
- if(undoStack.length>15)undoStack.shift();
+ if(undoStack.length>(U>1?10:15))undoStack.shift();
  redoStack=[];updateUndoBtns();
 }
 function updateUndoBtns(){$('undo').disabled=undoStack.length===0;$('redo').disabled=redoStack.length===0}
@@ -717,32 +757,32 @@ function speckle(x,y,r,rgb,alpha,count,dot){
  }
 }
 function brushStamp(x,y,dist){
- const type=brushType,r=sizes[type],rgb=strokeRGB(dist);
+ const type=brushType,r=sz(type),rgb=strokeRGB(dist);
  if(type==='pincel'){softDot(x,y,r,rgb,0.30)}
  else if(type==='caneta'){softDot(x,y,r,rgb,0.85)}
- else if(type==='lapis'){speckle(x,y,r*1.6,rgb,0.5,26,2.2)}
- else if(type==='giz'){speckle(x,y,r,rgb,0.20,42,3.4)}
+ else if(type==='lapis'){speckle(x,y,r*1.6,rgb,0.5,Math.round(26*U),2.2*U)}
+ else if(type==='giz'){speckle(x,y,r,rgb,0.20,Math.round(42*U),3.4*U)}
  else if(type==='neon'){softDot(x,y,r*2.4,rgb,0.20);softDot(x,y,r,rgb,0.95)}
 }
 function strokeTo(p){
  const a=stroke.last;
  const segLen=Math.hypot(p.x-a.x,p.y-a.y);
  if(tool==='eraser'){
-  const r=sizes.borracha,steps=Math.max(1,Math.ceil(segLen/(r*0.3)));
+  const r=sz('borracha'),steps=Math.max(1,Math.ceil(segLen/(r*0.3)));
   for(let i=1;i<=steps;i++){
    const t=i/steps;
    softDot(a.x+(p.x-a.x)*t,a.y+(p.y-a.y)*t,r,[255,255,255],1);
   }
   stroke.dist+=segLen;
  }else if(tool==='stamp'){
-  const size=sizes.formas;
+  const size=sz('formas');
   if(!stroke.lastStamp||Math.hypot(p.x-stroke.lastStamp.x,p.y-stroke.lastStamp.y)>=size*0.95){
    drawStamp(sc,stampType,p.x,p.y,size,strokeRGB(stroke.dist));
    stroke.lastStamp={x:p.x,y:p.y};
   }
   stroke.dist+=segLen;
  }else{
-  const spacing=Math.max(2,sizes[brushType]*0.32);
+  const spacing=Math.max(2,sz(brushType)*0.32);
   const steps=Math.max(1,Math.ceil(segLen/spacing));
   for(let i=1;i<=steps;i++){
    const t=i/steps;
@@ -761,7 +801,7 @@ function drawStamp(ctx,type,x,y,size,rgb){
  ctx.rotate((Math.random()-0.5)*0.35);
  ctx.fillStyle='rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',0.92)';
  ctx.strokeStyle='rgba(74,59,46,0.35)';
- ctx.lineWidth=Math.max(1.5,size*0.03);
+ ctx.lineWidth=Math.max(1.5*U,size*0.03);
  ctx.lineJoin='round';ctx.lineCap='round';
  const path=pts=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0]*s,p[1]*s):ctx.moveTo(p[0]*s,p[1]*s));ctx.closePath();ctx.fill();ctx.stroke()};
  const circ=(cx,cy,r)=>{ctx.beginPath();ctx.arc(cx*s,cy*s,r*s,0,6.2832);ctx.fill();ctx.stroke()};
@@ -792,7 +832,7 @@ function drawStamp(ctx,type,x,y,size,rgb){
   circ(0,0.05,0.82);
   ctx.fillStyle='rgba(74,59,46,0.9)';
   circ(-0.3,0,0.09);circ(0.3,0,0.09);
-  ctx.strokeStyle='rgba(74,59,46,0.8)';ctx.lineWidth=Math.max(1.2,size*0.025);
+  ctx.strokeStyle='rgba(74,59,46,0.8)';ctx.lineWidth=Math.max(1.2*U,size*0.025);
   ctx.beginPath();ctx.moveTo(-0.08*s,0.28*s);ctx.lineTo(0.08*s,0.28*s);ctx.lineTo(0,0.42*s);ctx.closePath();ctx.fill();
   ctx.beginPath();
   ctx.moveTo(-0.95*s,0.25*s);ctx.lineTo(-0.55*s,0.32*s);
