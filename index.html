@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pinta Fácil v16.1 (barra à direita em paisagem, alta definição, página em branco): folha em tela cheia com barra flutuante e painéis por ferramenta, tinta em camadas (aquarela), carimbos, cores especiais com mistura, modo "Dentro do desenho", estante com os 8 livrinhos (3 páginas de amostra cada), etiqueta "Este livro é de:", compartilhar assinado com marca, área dos pais e animação de virar página. Lojinha abre no navegador, fora do app. --><html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Pinta Fácil v16.1.1 (botão Formas mostra o carimbo selecionado; gatinho/cachorrinho refinados): folha em tela cheia com barra flutuante e painéis por ferramenta, tinta em camadas (aquarela), carimbos, cores especiais com mistura, modo "Dentro do desenho", estante com os 8 livrinhos (3 páginas de amostra cada), etiqueta "Este livro é de:", compartilhar assinado com marca, área dos pais e animação de virar página. Lojinha abre no navegador, fora do app. --><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Pinta Fácil</title>
 <meta name="description" content="Pinta Fácil — aplicativo infantil de pintura da PDF Goods. Livrinhos de colorir com historinha, tinta em camadas, carimbos e modo dentro do desenho.">
@@ -111,6 +111,7 @@ body.painting #dockwrap{transform:translate(-50%,160%);opacity:0;pointer-events:
 #dock{position:relative;display:flex;gap:2px;background:rgba(255,255,255,.97);border:2px solid var(--line);border-radius:28px;padding:8px 10px;box-shadow:0 10px 26px rgba(120,95,55,.32);max-width:100%}
 .dock-btn{position:relative;flex:1;min-width:0;border:0;background:transparent;border-radius:20px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--ink)}
 .dock-btn svg{width:34px;height:34px}
+.dock-ic{display:flex;line-height:0}
 .dock-btn small{font-size:.72rem;font-weight:800;line-height:1.1}
 .dock-btn.sel{background:var(--selbg);box-shadow:inset 0 0 0 2px var(--accent2)}
 .dock-btn .cdot{position:absolute;top:4px;right:calc(50% - 24px);width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -338,8 +339,8 @@ share:'<svg '+ICW+'><path d="M12 14.5v-11"/><path d="M7.5 7.5L12 3l4.5 4.5"/><pa
 sparkle:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.8l1.7 5.2 5.2 1.7-5.2 1.7L12 16.6l-1.7-5.2-5.2-1.7 5.2-1.7L12 2.8z"/><path d="M18.6 14.6l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8.8-2.4z"/></svg>',
 moon:'<svg viewBox="0 0 24 24" fill="#ffe9a8" stroke="#e0a92e" stroke-width="1.4" stroke-linejoin="round"><path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5z"/></svg>',
 heart:'<svg viewBox="0 0 24 24" fill="#ffb3c6" stroke="#ef6ea8" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 9.5A4.5 4.5 0 0 1 12 6.7 4.5 4.5 0 0 1 20.5 9.5C20.5 15 12 20.5 12 20.5z"/></svg>',
-cat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10V4.5L9.5 7a8 8 0 0 1 5 0L19 4.5V10a7.5 7.5 0 1 1-14 0z"/><circle cx="9" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r=".9" fill="currentColor" stroke="none"/><path d="M11 16.2h2M12 16.2v1.3"/></svg>',
-dog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5C4 7 3.6 10.5 4.8 13l2.7-1.5V6.5L5.5 5zM18.5 5C20 7 20.4 10.5 19.2 13l-2.7-1.5V6.5L18.5 5z"/><path d="M7.5 6.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 4.5 1.5v5A5.5 5.5 0 0 1 12 19a5.5 5.5 0 0 1-4.5-7.5v-5z"/><circle cx="9.5" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="11" r=".9" fill="currentColor" stroke="none"/><ellipse cx="12" cy="14.8" rx="2.2" ry="1.6"/><path d="M12 16.4v1.2"/></svg>',
+cat:'<svg viewBox="0 0 24 24" fill="#ffd6a5" stroke="#b07d4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 9.6C4.6 7 4.8 4.8 5.6 3.4c1.5.5 2.9 1.4 4 2.6a9 9 0 0 1 4.8 0c1.1-1.2 2.5-2.1 4-2.6.8 1.4 1 3.6.4 6.2a8.2 8.2 0 1 1-13.6 0z"/><path d="M6.4 7.6c-.2-1.2-.1-2.2.2-3 .8.4 1.5.9 2.1 1.5M17.6 7.6c.2-1.2.1-2.2-.2-3-.8.4-1.5.9-2.1 1.5" fill="#ffb3c6" stroke="none"/><circle cx="9" cy="12.8" r="1" fill="#4a3b2e" stroke="none"/><circle cx="15" cy="12.8" r="1" fill="#4a3b2e" stroke="none"/><circle cx="9.35" cy="12.45" r=".32" fill="#fff" stroke="none"/><circle cx="15.35" cy="12.45" r=".32" fill="#fff" stroke="none"/><path d="M11.1 15.4h1.8l-.9 1.1z" fill="#ef6ea8" stroke="none"/><path d="M12 16.5c-.2.8-1 1.2-1.8.9M12 16.5c.2.8 1 1.2 1.8.9" fill="none"/><path d="M3.2 14.2l3.4.7M3.8 16.8l3.2-.4M20.8 14.2l-3.4.7M20.2 16.8l-3.2-.4" fill="none" stroke-width="1.1"/><ellipse cx="7.2" cy="15.6" rx="1.3" ry=".8" fill="#ffb3c6" stroke="none" opacity=".65"/><ellipse cx="16.8" cy="15.6" rx="1.3" ry=".8" fill="#ffb3c6" stroke="none" opacity=".65"/></svg>',
+dog:'<svg viewBox="0 0 24 24" fill="#f4d6b0" stroke="#9c6644" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 4.6C4.4 5.4 3.2 8.6 3.8 12c.4 2.2 1.7 3.6 3.4 3.4 1.5-.2 2.1-1.7 2-3.6L8.8 6.2c-.3-1.1-1-1.9-2-1.6zM17.2 4.6c2.4.8 3.6 4 3 7.4-.4 2.2-1.7 3.6-3.4 3.4-1.5-.2-2.1-1.7-2-3.6l.4-5.6c.3-1.1 1-1.9 2-1.6z" fill="#c98a5a"/><ellipse cx="12" cy="12.2" rx="6.4" ry="7"/><ellipse cx="15.4" cy="10.2" rx="2.5" ry="2.9" fill="#e8b07d" stroke="none" opacity=".8"/><circle cx="9.4" cy="11" r="1" fill="#4a3b2e" stroke="none"/><circle cx="14.6" cy="11" r="1" fill="#4a3b2e" stroke="none"/><circle cx="9.75" cy="10.65" r=".32" fill="#fff" stroke="none"/><circle cx="14.95" cy="10.65" r=".32" fill="#fff" stroke="none"/><ellipse cx="12" cy="15.4" rx="3.1" ry="2.5" fill="#fffaf2"/><ellipse cx="12" cy="14.2" rx="1.5" ry="1.05" fill="#4a3b2e" stroke="none"/><path d="M12 15.3v1.1M12 16.4c-.3.8-1.3 1.1-2.1.7M12 16.4c.3.8 1.3 1.1 2.1.7" fill="none"/><path d="M10.9 17.5c.2 1.5.6 2.3 1.1 2.3s.9-.8 1.1-2.3z" fill="#ff8fab" stroke="#ef6ea8" stroke-width="1"/></svg>',
 flower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.5" r="3.2"/><circle cx="17" cy="10.5" r="3.2"/><circle cx="15" cy="16.5" r="3.2"/><circle cx="9" cy="16.5" r="3.2"/><circle cx="7" cy="10.5" r="3.2"/><circle cx="12" cy="11.5" r="2.4" fill="#ffd94d" stroke="#e0a92e"/></svg>',
 butterfly:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="7" cy="8.5" rx="4.6" ry="5.6" transform="rotate(-18 7 8.5)"/><ellipse cx="17" cy="8.5" rx="4.6" ry="5.6" transform="rotate(18 17 8.5)"/><ellipse cx="12" cy="14" rx="1.9" ry="5"/><path d="M10.8 9.5C10 7.5 8.8 6.3 7.4 5.6M13.2 9.5c.8-2 2-3.2 3.4-3.9"/></svg>'};
 /* ---------- estado ---------- */
@@ -828,23 +829,67 @@ function drawStamp(ctx,type,x,y,size,rgb){
   ell(-0.45,0.42,0.42,0.5,0.5);ell(0.45,0.42,0.42,0.5,-0.5);
   ctx.fillStyle='rgba(74,59,46,0.85)';ell(0,0.05,0.16,0.72,0);
  }else if(type==='gatinho'){
-  path([[-0.75,-0.25],[-0.8,-0.95],[-0.25,-0.6]]);path([[0.75,-0.25],[0.8,-0.95],[0.25,-0.6]]);
-  circ(0,0.05,0.82);
-  ctx.fillStyle='rgba(74,59,46,0.9)';
-  circ(-0.3,0,0.09);circ(0.3,0,0.09);
-  ctx.strokeStyle='rgba(74,59,46,0.8)';ctx.lineWidth=Math.max(1.2*U,size*0.025);
-  ctx.beginPath();ctx.moveTo(-0.08*s,0.28*s);ctx.lineTo(0.08*s,0.28*s);ctx.lineTo(0,0.42*s);ctx.closePath();ctx.fill();
+  const ear=dir=>{
+   ctx.beginPath();
+   ctx.moveTo(dir*0.72*s,-0.28*s);
+   ctx.quadraticCurveTo(dir*0.86*s,-0.78*s,dir*0.68*s,-0.98*s);
+   ctx.quadraticCurveTo(dir*0.42*s,-0.82*s,dir*0.2*s,-0.62*s);
+   ctx.quadraticCurveTo(dir*0.45*s,-0.42*s,dir*0.72*s,-0.28*s);
+   ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.save();ctx.fillStyle='rgba(255,179,198,0.9)';
+   ctx.beginPath();
+   ctx.moveTo(dir*0.62*s,-0.42*s);
+   ctx.quadraticCurveTo(dir*0.68*s,-0.68*s,dir*0.62*s,-0.8*s);
+   ctx.quadraticCurveTo(dir*0.46*s,-0.68*s,dir*0.36*s,-0.56*s);
+   ctx.quadraticCurveTo(dir*0.5*s,-0.46*s,dir*0.62*s,-0.42*s);
+   ctx.closePath();ctx.fill();ctx.restore();
+  };
+  ear(-1);ear(1);
+  ell(0,0.08,0.86,0.8,0);
+  ctx.fillStyle='rgba(255,179,198,0.55)';
+  ell(-0.52,0.34,0.2,0.12,0);ell(0.52,0.34,0.2,0.12,0);
+  ctx.fillStyle='rgba(74,59,46,0.92)';
+  circ(-0.31,-0.02,0.1);circ(0.31,-0.02,0.1);
+  ctx.fillStyle='rgba(255,255,255,0.95)';
+  circ(-0.275,-0.055,0.035);circ(0.345,-0.055,0.035);
+  ctx.fillStyle='rgba(239,110,168,0.95)';
+  ctx.beginPath();ctx.moveTo(-0.11*s,0.24*s);ctx.lineTo(0.11*s,0.24*s);ctx.lineTo(0,0.38*s);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(74,59,46,0.85)';ctx.lineWidth=Math.max(1.2*U,size*0.028);
   ctx.beginPath();
-  ctx.moveTo(-0.95*s,0.25*s);ctx.lineTo(-0.55*s,0.32*s);
-  ctx.moveTo(0.95*s,0.25*s);ctx.lineTo(0.55*s,0.32*s);
+  ctx.moveTo(0,0.38*s);ctx.quadraticCurveTo(-0.04*s,0.52*s,-0.2*s,0.5*s);
+  ctx.moveTo(0,0.38*s);ctx.quadraticCurveTo(0.04*s,0.52*s,0.2*s,0.5*s);
+  ctx.moveTo(-1.02*s,0.18*s);ctx.lineTo(-0.58*s,0.28*s);
+  ctx.moveTo(-0.98*s,0.42*s);ctx.lineTo(-0.58*s,0.38*s);
+  ctx.moveTo(1.02*s,0.18*s);ctx.lineTo(0.58*s,0.28*s);
+  ctx.moveTo(0.98*s,0.42*s);ctx.lineTo(0.58*s,0.38*s);
   ctx.stroke();
  }else if(type==='cachorrinho'){
-  ell(-0.78,-0.1,0.34,0.62,0.35);ell(0.78,-0.1,0.34,0.62,-0.35);
-  circ(0,0,0.8);
-  ctx.fillStyle='rgba(255,255,255,0.85)';ell(0,0.38,0.42,0.32,0);
-  ctx.fillStyle='rgba(74,59,46,0.9)';
-  circ(-0.3,-0.15,0.09);circ(0.3,-0.15,0.09);
-  ell(0,0.28,0.17,0.13,0);
+  ell(-0.8,-0.02,0.36,0.66,0.32);ell(0.8,-0.02,0.36,0.66,-0.32);
+  ctx.save();ctx.fillStyle='rgba(74,59,46,0.28)';
+  ell(-0.8,-0.02,0.36,0.66,0.32);ell(0.8,-0.02,0.36,0.66,-0.32);
+  ctx.restore();
+  ell(0,0.02,0.82,0.84,0);
+  ctx.save();ctx.fillStyle='rgba(255,255,255,0.38)';
+  ell(0.38,-0.28,0.34,0.42,-0.25);ctx.restore();
+  ctx.fillStyle='rgba(255,250,242,0.92)';ell(0,0.42,0.46,0.36,0);
+  ctx.fillStyle='rgba(74,59,46,0.92)';
+  circ(-0.31,-0.18,0.1);circ(0.31,-0.18,0.1);
+  ctx.fillStyle='rgba(255,255,255,0.95)';
+  circ(-0.275,-0.215,0.035);circ(0.345,-0.215,0.035);
+  ctx.fillStyle='rgba(74,59,46,0.92)';ell(0,0.3,0.19,0.14,0);
+  ctx.strokeStyle='rgba(74,59,46,0.85)';ctx.lineWidth=Math.max(1.2*U,size*0.028);
+  ctx.beginPath();
+  ctx.moveTo(0,0.44*s);ctx.lineTo(0,0.54*s);
+  ctx.moveTo(0,0.54*s);ctx.quadraticCurveTo(-0.05*s,0.68*s,-0.24*s,0.64*s);
+  ctx.moveTo(0,0.54*s);ctx.quadraticCurveTo(0.05*s,0.68*s,0.24*s,0.64*s);
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,143,171,0.95)';
+  ctx.beginPath();
+  ctx.moveTo(-0.14*s,0.66*s);
+  ctx.quadraticCurveTo(-0.12*s,0.92*s,0,0.94*s);
+  ctx.quadraticCurveTo(0.12*s,0.92*s,0.14*s,0.66*s);
+  ctx.quadraticCurveTo(0,0.74*s,-0.14*s,0.66*s);
+  ctx.closePath();ctx.fill();ctx.stroke();
  }
  ctx.restore();
 }
@@ -860,7 +905,7 @@ const dockBtns={};
 for(const[k,icon,label]of DOCK){
  const b=document.createElement('button');
  b.className='dock-btn';b.title=label;
- b.innerHTML=icon+'<small>'+label+'</small>'+(k==='colors'?'<span class="cdot" id="cdot"></span>':'');
+ b.innerHTML='<span class="dock-ic">'+icon+'</span><small>'+label+'</small>'+(k==='colors'?'<span class="cdot" id="cdot"></span>':'');
  b.onclick=()=>dockTap(k);
  dockBtns[k]=b;$('dock').append(b);
 }
@@ -876,7 +921,12 @@ function setPin(v){
  if(v)document.body.classList.remove('painting');
 }
 setPin(pinned);
+const STAMP_ICONS={estrela:IC.star,lua:IC.moon,coracao:IC.heart,gatinho:IC.cat,cachorrinho:IC.dog,flor:IC.flower,borboleta:IC.butterfly};
+const STAMP_LABELS={estrela:'Estrela',lua:'Lua',coracao:'Coração',gatinho:'Gatinho',cachorrinho:'Cachorrinho',flor:'Flor',borboleta:'Borboleta'};
 function refreshDock(){
+ const stampIc=dockBtns.stamp&&dockBtns.stamp.querySelector('.dock-ic');
+ if(stampIc)stampIc.innerHTML=STAMP_ICONS[stampType]||IC.star;
+ if(dockBtns.stamp)dockBtns.stamp.title='Formas: '+(STAMP_LABELS[stampType]||'Estrela');
  for(const k in dockBtns){
   const active=(k===tool)||(k==='colors'&&panelOpen==='colors');
   dockBtns[k].classList.toggle('sel',active);
@@ -940,7 +990,7 @@ function renderBrushPanel(p){
 }
 const STAMPS=[['estrela',IC.star,'Estrela'],['lua',IC.moon,'Lua'],['coracao',IC.heart,'Coração'],['gatinho',IC.cat,'Gatinho'],['cachorrinho',IC.dog,'Cachorrinho'],['flor',IC.flower,'Flor'],['borboleta',IC.butterfly,'Borboleta']];
 function renderStampPanel(p){
- p.innerHTML='<h3>'+IC.star+' Carimbos</h3><div class="opt-row">'+
+ p.innerHTML='<h3>'+(STAMP_ICONS[stampType]||IC.star)+' Carimbos</h3><div class="opt-row">'+
   STAMPS.map(([k,icon,l])=>'<button class="opt'+(stampType===k?' sel':'')+'" data-stamp="'+k+'">'+icon+l+'</button>').join('')+
   '</div>'+sizeRowHTML('formas','Tamanho');
  p.querySelectorAll('[data-stamp]').forEach(b=>b.onclick=()=>{
