@@ -12,7 +12,7 @@
  *   os caches antigos.
  * Caminhos relativos: funciona no subcaminho /pinta-facil-web/ do GitHub Pages.
  */
-const CACHE_NAME = 'pinta-facil-v16.2.0';
+const CACHE_NAME = 'pinta-facil-v16.2.1';
 
 const AMOSTRAS = [
   'borboleta', 'joaninha', 'peixinho', 'sapinho',
